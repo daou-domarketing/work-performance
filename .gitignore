@@ -1,0 +1,4 @@
+node_modules
+dist
+src/seed.full.js
+dist-seed
