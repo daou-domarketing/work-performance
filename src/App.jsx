@@ -130,6 +130,7 @@ function safeMergeWorkspaceState(incoming) {
             effectNote: t?.effectNote || t?.improvement || ''
           }))
         : DEFAULT_STATE_V6.extraTasks,
+    batch10Log: typeof incoming.batch10Log === 'string' ? incoming.batch10Log : '',
     scratchpad: typeof incoming.scratchpad === 'string' ? incoming.scratchpad : ''
   };
 }
@@ -1552,7 +1553,7 @@ function WorkspaceContent({ externalResetSeq }) {
                     주간 AI 토큰 사용량 점유율 & 스톡 배치 효율 시뮬레이터
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    10편 일괄 스톡 제작이 주간 전체 한도(280~292M)의 약 17~20%이므로, <strong>주 4회 정기 발행 시 주간 한도의 약 8~10%만 사용</strong>하고 나머지 90%는 다른 업무에 활용할 수 있습니다.
+                    주 발행 빈도별 주간 한도 점유율 추정입니다. 실제 10편 묶음 작업에 든 양은 아래 <strong>「10편 묶음 실측 기록」</strong>을 기준으로 봅니다.
                   </p>
                 </div>
 
@@ -1691,7 +1692,7 @@ function WorkspaceContent({ externalResetSeq }) {
                 </div>
 
                 <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/35 space-y-1.5">
-                  <div className="font-bold text-emerald-900">원고 10편 한 번에 스톡 (9완성+1 SKIP)</div>
+                  <div className="font-bold text-emerald-900">원고 10편 한 번에 스톡 (9완성+1 SKIP) · 사전 추정</div>
                   <div className="text-sm font-extrabold text-emerald-800">
                     약 46M ~ 50M · 3.8~4만 원 (약 $30)
                   </div>
@@ -1700,6 +1701,21 @@ function WorkspaceContent({ externalResetSeq }) {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* 10편 묶음 실측 기록 (내용은 저장 시트에서 불러옴) */}
+            <div className="bg-white rounded-2xl border border-emerald-300 p-5 sm:p-6 shadow-2xs space-y-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">10편 묶음 실측 기록 (토큰 사용량)</h2>
+                <p className="text-xs text-slate-500 mt-0.5">사용량 화면을 작업 앞뒤로 찍어 잰 실제 값입니다. 클릭해서 바로 고칠 수 있고 자동 저장됩니다.</p>
+              </div>
+              <textarea
+                value={state.batch10Log || ''}
+                onChange={(e) => updateState((prev) => ({ ...prev, batch10Log: e.target.value }))}
+                rows={14}
+                placeholder="예: 날짜 · 모델/노력 수준 · 주간 한도 % 변화 · 5시간 한도 % · 비고"
+                className="w-full p-3 rounded-xl border border-emerald-200 bg-emerald-50/30 text-sm leading-relaxed outline-none focus:border-emerald-400 whitespace-pre-wrap"
+              />
             </div>
 
             {/* 월별 발행량 추이 순수 SVG 차트 */}
