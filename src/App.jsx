@@ -268,7 +268,7 @@ function MonthlyVolumeSvgChart({ rows, baselineAvg }) {
       const total = manual + ai;
       const days = toNum(r?.days, 30);
       const isDecPartial = String(r?.monthLabel || '').includes('12') && days > 0 && days < 25;
-      const pace = isDecPartial ? Math.round((total / days) * 30) : null;
+      const pace = isDecPartial ? DEC_PLAN_POSTS : null;
       return {
         id: r?.id || Math.random().toString(),
         label: r?.shortLabel || r?.monthLabel || '-',
@@ -330,7 +330,7 @@ function MonthlyVolumeSvgChart({ rows, baselineAvg }) {
               : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
           }`}
         >
-          12월 월 30건 페이스 점선: {showDecPace ? '표시 중' : '숨김'}
+          12월 계획 20건(주 4회×5주) 점선: {showDecPace ? '표시 중' : '숨김'}
         </button>
       </div>
 
@@ -422,7 +422,7 @@ function MonthlyVolumeSvgChart({ rows, baselineAvg }) {
                   opacity={isHovered ? 0.25 : 0}
                 />
 
-                {/* 12월 월말 30건 페이스 가이드 막대 */}
+                {/* 12월 계획(주 4회×5주) 가이드 막대 */}
                 {showDecPace && item.pace && item.pace > item.total && (
                   <g>
                     <rect
@@ -442,7 +442,7 @@ function MonthlyVolumeSvgChart({ rows, baselineAvg }) {
                       textAnchor="middle"
                       className="fill-emerald-700 text-[9.5px] font-bold"
                     >
-                      월 {item.pace}건 페이스
+                      계획 {item.pace}건
                     </text>
                   </g>
                 )}
@@ -539,6 +539,9 @@ function MonthlyVolumeSvgChart({ rows, baselineAvg }) {
 }
 
 // ============================================================================
+// 12월 발행 계획: 주 4회 × 5주. 10편 묶음은 스톡으로 쌓아 두고 주 4회 발행을 유지
+const DEC_PLAN_POSTS = 4 * 5;
+
 // 6. 메인 워크스페이스 컴포넌트
 // ============================================================================
 function WorkspaceContent({ externalResetSeq }) {
@@ -711,7 +714,7 @@ function WorkspaceContent({ externalResetSeq }) {
     const decRow = rows.find((r) => String(r?.monthLabel || '').includes('2026.12'));
     const decPosts = decRow ? toNum(decRow.manualPosts, 0) + toNum(decRow.aiPosts, 0) : 9;
     const decDays = Math.max(1, toNum(decRow?.days, 9));
-    const decPace = Math.round((decPosts / decDays) * 30);
+    const decPace = DEC_PLAN_POSTS;
 
     // 시간 단축 시뮬레이션
     const timeReductionPct = beforeH > 0 ? ((beforeH - afterH) / beforeH) * 100 : 0;
@@ -1475,7 +1478,7 @@ function WorkspaceContent({ externalResetSeq }) {
                 </div>
                 <p className="text-xs text-slate-600 mt-2">
                   11월 단일 월 <strong className="text-indigo-700">{metrics.novPosts}건</strong> 확정 · 12월 9일간{' '}
-                  <strong className="text-emerald-700">{metrics.decPosts}건</strong> (월 {metrics.decPace}건 페이스)
+                  <strong className="text-emerald-700">{metrics.decPosts}건</strong> (계획 주 4회×5주 = {metrics.decPace}건 · 10편은 스톡)
                 </p>
               </div>
 
