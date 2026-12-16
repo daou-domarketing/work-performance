@@ -1,3 +1,230 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>업무 성과 워크스페이스</title></head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다우오피스HR 블로그 AI 자동화 성과</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler.min.css">
+<style>
+body{font-family:"Pretendard","Malgun Gothic",Roboto,Arial,sans-serif;background:#f6f8fb;color:#1d273b}
+.page{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;font-weight:700;color:#206bc4;letter-spacing:.02em}
+h1{font-size:26px;font-weight:800;margin:4px 0 6px}
+.lead{color:#56627a;font-size:14.5px;margin-bottom:22px}
+.hero .card-body{padding:20px 22px}
+.hero .k{font-size:13px;font-weight:700;color:#56627a;display:flex;justify-content:space-between;align-items:center}
+.hero .big{font-size:40px;font-weight:800;line-height:1.1;margin:10px 0 4px}
+.hero .ba{font-size:14px;color:#56627a}.hero .ba b{color:#1d273b}
+.hero .arrow{color:#adb5bd;margin:0 6px}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px;white-space:nowrap}
+.tag.real{background:#d3f4e1;color:#11753c}.tag.self{background:#fff3bf;color:#8a6100}
+h2{font-size:18px;font-weight:800;margin:34px 0 4px}
+.sub{color:#56627a;font-size:13.5px;margin-bottom:12px}
+.chart-box{position:relative;height:340px}
+.ev td,.ev th{vertical-align:top;font-size:13px}
+.note{font-size:12.5px;color:#56627a}
+.warn{background:#fff8e6;border:1px solid #ffe08a;border-radius:8px;padding:10px 14px;font-size:13px;color:#7a5600}
+details.card>summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none}
+details.card>summary::before{content:"▸ ";color:#868e96}details.card[open]>summary::before{content:"▾ "}
+details .inner{padding:0 18px 18px}
+.tbl{width:100%;font-size:12.5px;border-collapse:collapse}
+.tbl th{background:#f3f6fa;font-weight:700;text-align:left;padding:6px 8px;border-bottom:1px solid #dde2e8;white-space:nowrap}
+.tbl td{padding:5px 8px;border-bottom:1px solid #f0f2f5}
+.tbl td[contenteditable]{background:#fffdf5}.tbl td[contenteditable]:focus{outline:2px solid #206bc4;background:#fff}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+#saveStatus{font-size:12px;color:#206bc4;font-weight:600}
+.tin{width:70px;display:inline-block}
+pre.log{white-space:pre-wrap;font-family:inherit;font-size:12.5px;background:#f8fafc;padding:12px;border-radius:6px;margin:0}
+</style></head><body>
+<div class="page">
+  <div class="d-flex justify-content-between align-items-start">
+    <div class="eyebrow">다우오피스HR 네이버 블로그 · AI 자동화 성과 보고</div>
+    <span id="saveStatus">불러오는 중…</span>
+  </div>
+  <h1>AI로 바꾼 뒤, 더 많이 쓰고 더 많이 읽히고 손은 덜 갑니다</h1>
+  <div class="lead" id="lead">10/19부터 블로그 발행을 AI 자동화로 바꿨습니다. 아래 세 숫자는 모두 실제 기록에서 계산했습니다.</div>
+
+  <!-- ① 결론 -->
+  <div class="row g-3 hero" id="hero"></div>
+
+  <!-- ② 증거 차트 -->
+  <h2>발행이 끊기자 조회수가 떨어졌고, AI로 다시 올라갔습니다</h2>
+  <div class="sub">주간 조회수(선)와 주간 발행 수(막대). 세로선이 AI 자동화를 시작한 10/19입니다.</div>
+  <div class="card"><div class="card-body"><div class="chart-box"><canvas id="weekly"></canvas></div></div></div>
+
+  <!-- ③ 월별 -->
+  <h2>손으로는 월 10건이 한계였습니다</h2>
+  <div class="sub">월별 발행 수. 점선은 손으로 쓸 때의 상한(월 10건)입니다.</div>
+  <div class="card"><div class="card-body"><div class="chart-box" style="height:300px"><canvas id="monthly"></canvas></div></div></div>
+
+  <!-- ④ 근거 -->
+  <h2>숫자는 이렇게 쟀습니다</h2>
+  <div class="sub"><span class="tag real">실측</span> 기록·통계 화면에서 그대로 가져온 값 &nbsp; <span class="tag self">본인 기록</span> 담당자가 재거나 기억으로 적은 값</div>
+  <div class="card"><div class="card-body p-0">
+    <table class="table ev mb-0"><thead><tr><th style="width:150px">항목</th><th>값</th><th>출처·방법</th><th style="width:90px">구분</th></tr></thead>
+    <tbody id="evidence"></tbody></table>
+  </div></div>
+  <div class="warn mt-3" id="warn"></div>
+
+  <!-- ⑤ 부록 -->
+  <h2>부록</h2>
+  <div class="sub">노란 칸은 눌러서 고칠 수 있고, 고치면 위 숫자와 차트가 바로 다시 계산되고 저장됩니다.</div>
+
+  <details class="card mb-2" open><summary>작업 시간 기준값</summary><div class="inner">
+    손으로 쓸 때 편당 <input class="form-control form-control-sm tin" id="t-b1" type="number">~<input class="form-control form-control-sm tin" id="t-b2" type="number">분 ·
+    AI 이후 사람이 보는 시간 편당 <input class="form-control form-control-sm tin" id="t-h" type="number">분 ·
+    AI 10편 묶음 제작 <input class="form-control form-control-sm tin" id="t-ai" type="number">분
+    <div class="note mt-2" id="t-note"></div>
+  </div></details>
+
+  <details class="card mb-2"><summary>주간 조회수·발행 수 (네이버 통계)</summary><div class="inner">
+    <table class="tbl" id="tblWeekly"></table>
+    <button class="btn btn-sm mt-2" onclick="addWeek()">+ 주 추가</button>
+  </div></details>
+
+  <details class="card mb-2"><summary>월별 발행 수</summary><div class="inner"><table class="tbl" id="tblMonthly"></table></div></details>
+
+  <details class="card mb-2"><summary>AI 사용량(토큰) 실측 — 10편 묶음</summary><div class="inner"><pre class="log" id="batchLog" contenteditable="true"></pre></div></details>
+
+  <details class="card mb-2"><summary>발행 글 목록 <span id="postCount"></span></summary><div class="inner" style="max-height:420px;overflow:auto"><table class="tbl" id="tblPosts"></table></div></details>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+const API='https://script.google.com/macros/s/AKfycbyHAQCuAXyAOLr1A-9Eu1OScIJZenwZ7C0Lryd0Pg3rYQ3V5tPDj3bYCeHj1ogIK4VdHQ/exec';
+const DOC='work_performance';
+const PREVIEW=/[?&]preview/.test(location.search);
+const AI_START='2026-10-19';
+let S=null, ver=0, timer=null, saving=false, dirty=false, chW=null, chM=null;
+
+function api(b){ return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()); }
+function status(m){ document.getElementById('saveStatus').textContent=m; }
+const num=v=>{ const n=parseFloat(String(v??'').replace(/,/g,'')); return isFinite(n)?n:0; };
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f1=n=>(Math.round(n*10)/10).toLocaleString('ko');
+const f0=n=>Math.round(n).toLocaleString('ko');
+
+function load(){
+  api({action:'load',doc:DOC}).then(r=>{
+    S=JSON.parse(r.html||'{}'); ver=r.version;
+    S.timeReal=S.timeReal||{beforeMinLow:30,beforeMinHigh:40,humanMin:5,aiBatch10Min:90};
+    render(); status(PREVIEW?'미리보기(저장 안 함)':'저장됨 · '+r.savedAt);
+  }).catch(e=>status('불러오기 실패: '+e.message));
+}
+function save(){ render(); if(PREVIEW){status('미리보기(저장 안 함)');return;} dirty=true; status('저장 대기…'); clearTimeout(timer); timer=setTimeout(doSave,1200); }
+function doSave(force){
+  if(saving){ timer=setTimeout(doSave,800); return; }
+  saving=true; dirty=false; status('저장 중…');
+  api({action:'save',doc:DOC,html:JSON.stringify({...S,updatedAt:new Date().toISOString()}),baseVersion:ver,force:!!force}).then(r=>{
+    saving=false;
+    if(r.ok){ ver=r.version; status('저장됨 · '+r.savedAt); if(dirty) save(); }
+    else if(r.conflict){ if(confirm('다른 곳에서 먼저 저장했습니다.\n[확인] 내 내용으로 덮어쓰기 / [취소] 최신 불러오기')) doSave(true); else load(); }
+    else status('저장 실패: '+(r.error||''));
+  }).catch(e=>{ saving=false; dirty=true; status('저장 실패: '+e.message); });
+}
+
+/* ---------- 계산 ---------- */
+function calc(){
+  const M=S.monthlyRows||[], W=S.weeklyTrends||[], P=S.postsList||[], T=S.timeReal;
+  const pre=M.filter(r=>r.phase==='도입 전');
+  const preAvg=pre.reduce((a,r)=>a+num(r.manualPosts),0)/(pre.length||1);
+  const aiPosts=P.filter(p=>p.date>=AI_START);
+  const lastDate=aiPosts.map(p=>p.date).sort().at(-1)||AI_START;
+  const days=(new Date(lastDate)-new Date(AI_START))/864e5+1;
+  const aiMonthly=aiPosts.length/days*30;
+  const wPre=W.filter(w=>/도입 전/.test(w.phase)), wAi=W.filter(w=>/AI/.test(w.phase));
+  const last4=wAi.slice(-4);
+  const avg=a=>a.reduce((s,w)=>s+num(w.views),0)/(a.length||1);
+  const vPre=avg(wPre), vNow=avg(last4);
+  const low=W.reduce((m,w)=>num(w.views)<num(m.views)?w:m,W[0]||{views:0});
+  const bMid=(num(T.beforeMinLow)+num(T.beforeMinHigh))/2, h=num(T.humanMin);
+  const cut=l=>l?(1-h/l)*100:0;
+  return {pre,preAvg,aiPosts,days,lastDate,aiMonthly,wPre,last4,vPre,vNow,low,bMid,h,T,
+    cutMid:cut(bMid),cutLo:cut(num(T.beforeMinLow)),cutHi:cut(num(T.beforeMinHigh)),
+    savedLo:aiPosts.length*(num(T.beforeMinLow)-h)/60,savedHi:aiPosts.length*(num(T.beforeMinHigh)-h)/60};
+}
+
+/* ---------- 그리기 ---------- */
+function render(){
+  const c=calc(), T=c.T;
+  const card=(title,tag,big,ba,foot)=>`<div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <div class="k">${title}${tag}</div><div class="big">${big}</div><div class="ba">${ba}</div><div class="note mt-2">${foot}</div></div></div></div>`;
+  const real='<span class="tag real">실측</span>', self='<span class="tag self">본인 기록</span>';
+  document.getElementById('hero').innerHTML=
+    card('월 발행량',real,`${f1(c.aiMonthly/c.preAvg)}배`,`<b>${f1(c.preAvg)}건</b><span class="arrow">→</span><b>${f1(c.aiMonthly)}건</b> / 월`,
+      `AI 이후 ${f0(c.days)}일간 ${c.aiPosts.length}건 (30일 환산)`)+
+    card('주간 조회수',real,`+${f0((c.vNow/c.vPre-1)*100)}%`,`<b>${f0(c.vPre)}회</b><span class="arrow">→</span><b>${f0(c.vNow)}회</b> / 주`,
+      `도입 전 ${c.wPre.length}주 평균 → 최근 ${c.last4.length}주 평균 · 최저 ${f0(num(c.low.views))}회(${esc(c.low.period)})의 ${f1(c.vNow/num(c.low.views))}배`)+
+    card('사람이 쓰는 시간',self,`−${f0(c.cutMid)}%`,`<b>${num(T.beforeMinLow)}~${num(T.beforeMinHigh)}분</b><span class="arrow">→</span><b>${c.h}분</b> / 편`,
+      `AI 이후 ${c.aiPosts.length}편에서 약 ${f0(c.savedLo)}~${f0(c.savedHi)}시간 아낌`);
+
+  // 근거표
+  const rows=[
+    ['월 발행량',`${f1(c.preAvg)}건 → ${f1(c.aiMonthly)}건`,`네이버 블로그 글 목록 ${(S.postsList||[]).length}편의 작성일을 그대로 셈. 도입 전은 4~9월 ${c.pre.length}개월 평균, 이후는 ${AI_START}~${c.lastDate} ${f0(c.days)}일간 ${c.aiPosts.length}건을 30일로 환산.`,real],
+    ['주간 조회수',`${f0(c.vPre)}회 → ${f0(c.vNow)}회`,`네이버 블로그 통계의 주간 조회수. 도입 전(${esc(c.wPre[0]?.period)}~${esc(c.wPre.at(-1)?.period)}) ${c.wPre.length}주 평균과 최근 ${c.last4.length}주(${esc(c.last4[0]?.period)}~) 평균을 비교.`,real],
+    ['사람이 쓰는 시간',`${num(T.beforeMinLow)}~${num(T.beforeMinHigh)}분 → ${c.h}분`,`손으로 쓸 때는 편당 ${num(T.beforeMinLow)}~${num(T.beforeMinHigh)}분. 지금은 검수 후 올리는 시간만 들며 실제로는 2분 미만이지만 넉넉히 ${c.h}분으로 적음.`,self],
+    ['AI 제작 시간',`10편에 ${num(T.aiBatch10Min)}분 (편당 약 ${f0(num(T.aiBatch10Min)/10)}분)`,`10편 묶음을 AI가 만드는 동안 사람은 손대지 않음. 사람 시간에는 넣지 않음.`,self],
+    ['AI 사용량',`10편에 주간 한도의 약 9%`,`사용량 화면을 작업 앞뒤로 찍어 비교(부록 「AI 사용량 실측」).`,real],
+  ];
+  document.getElementById('evidence').innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="text-nowrap">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  document.getElementById('warn').innerHTML='⚠ '+esc(S.warningBanner||'')+'<br>그래서 조회수는 글별 누적이 아니라 <b>주간 조회수 흐름</b>으로 비교했습니다. 글별 누적 조회수는 오래된 글일수록 쌓이므로, 최근에 쓴 AI 글이 적게 보이는 것이 당연합니다.';
+
+  // 시간 입력
+  [['t-b1','beforeMinLow'],['t-b2','beforeMinHigh'],['t-h','humanMin'],['t-ai','aiBatch10Min']].forEach(([id,k])=>{
+    const el=document.getElementById(id); if(document.activeElement!==el) el.value=T[k];
+    el.oninput=()=>{ T[k]=num(el.value); save(); };
+  });
+  document.getElementById('t-note').textContent=`→ 사람 시간 ${f0(c.cutLo)}~${f0(c.cutHi)}% 단축(가운데 값 ${f0(c.cutMid)}%). 예전 페이지의 「편당 4시간 → 0.8시간」은 근거 없는 기본값이라 쓰지 않습니다.`;
+
+  drawWeekly(); drawMonthly(); tables();
+}
+
+const vline={id:'vline',afterDatasetsDraw(ch,_,o){ if(o.index==null) return; const x=ch.scales.x.getPixelForValue(o.index), {top,bottom}=ch.chartArea, g=ch.ctx;
+  g.save(); g.strokeStyle='#206bc4'; g.setLineDash([5,4]); g.lineWidth=1.5; g.beginPath(); g.moveTo(x,top); g.lineTo(x,bottom); g.stroke();
+  g.setLineDash([]); g.fillStyle='#206bc4'; g.font='bold 12px sans-serif'; g.fillText(o.label,x+6,top+14); g.restore(); }};
+const hline={id:'hline',afterDatasetsDraw(ch,_,o){ if(o.y==null) return; const y=ch.scales.y.getPixelForValue(o.y), {left,right}=ch.chartArea, g=ch.ctx;
+  g.save(); g.strokeStyle='#868e96'; g.setLineDash([5,4]); g.beginPath(); g.moveTo(left,y); g.lineTo(right,y); g.stroke();
+  g.fillStyle='#868e96'; g.font='12px sans-serif'; g.fillText(o.label,left+6,y-6); g.restore(); }};
+
+function drawWeekly(){
+  const W=S.weeklyTrends||[]; const labels=W.map(w=>w.period.split('~')[0].replace(/\.\s*$/,'').trim());
+  const idx=W.findIndex(w=>/AI/.test(w.phase));
+  const data={labels,datasets:[
+    {type:'line',label:'주간 조회수',data:W.map(w=>num(w.views)),borderColor:'#206bc4',backgroundColor:'#206bc4',tension:.3,yAxisID:'y',pointRadius:3,borderWidth:2.5},
+    {type:'bar',label:'주간 발행 수',data:W.map(w=>num(w.posts)),backgroundColor:W.map(w=>/AI/.test(w.phase)?'#2fb344':'#ced4da'),yAxisID:'y1',borderRadius:3,maxBarThickness:26}]};
+  const opt={maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{position:'top',align:'end'},vline:{index:idx,label:'AI 자동화 시작'}},
+    scales:{y:{position:'left',title:{display:true,text:'조회수'},beginAtZero:true},
+      y1:{position:'right',title:{display:true,text:'발행 수'},beginAtZero:true,max:12,grid:{display:false}}}};
+  if(chW){ chW.data=data; chW.options=opt; chW.update(); } else chW=new Chart(document.getElementById('weekly'),{data,options:opt,plugins:[vline]});
+}
+function drawMonthly(){
+  const M=S.monthlyRows||[];
+  const data={labels:M.map(r=>r.shortLabel),datasets:[
+    {label:'손으로 발행',data:M.map(r=>num(r.manualPosts)),backgroundColor:'#ced4da',stack:'a',borderRadius:3},
+    {label:'AI 발행',data:M.map(r=>num(r.aiPosts)),backgroundColor:'#2fb344',stack:'a',borderRadius:3}]};
+  const opt={maintainAspectRatio:false,plugins:{legend:{position:'top',align:'end'},hline:{y:10,label:'손으로 쓸 때 상한 월 10건'}},
+    scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,suggestedMax:24}}};
+  if(chM){ chM.data=data; chM.options=opt; chM.update(); } else chM=new Chart(document.getElementById('monthly'),{type:'bar',data,options:opt,plugins:[hline]});
+}
+
+/* ---------- 부록 표 ---------- */
+function editTable(id,list,cols,onDone){
+  const el=document.getElementById(id); if(el.contains(document.activeElement)) return;
+  el.innerHTML='<tr>'+cols.map(c=>`<th class="${c.num?'num':''}">${c.t}</th>`).join('')+'</tr>'+
+    list.map((r,i)=>'<tr>'+cols.map(c=>`<td class="${c.num?'num':''}" ${c.ro?'':'contenteditable'} data-i="${i}" data-k="${c.k}">${esc(c.fmt?c.fmt(r):r[c.k])}</td>`).join('')+'</tr>').join('');
+  el.oninput=e=>{ const td=e.target.closest('td'); if(!td) return; const r=list[td.dataset.i], k=td.dataset.k, v=td.textContent.trim();
+    r[k]=(cols.find(c=>c.k===k).num&&/^[\d,.]+$/.test(v))?num(v):v; save(); };
+}
+function tables(){
+  editTable('tblWeekly',S.weeklyTrends,[{t:'기간',k:'period'},{t:'단계',k:'phase'},{t:'발행 수',k:'posts',num:1},{t:'조회수',k:'views',num:1},{t:'메모',k:'note'}]);
+  editTable('tblMonthly',S.monthlyRows,[{t:'월',k:'shortLabel'},{t:'단계',k:'phase'},{t:'손으로',k:'manualPosts',num:1},{t:'AI',k:'aiPosts',num:1},{t:'월간 조회수',k:'monthlyViews',num:1},{t:'메모',k:'note'}]);
+  const P=[...(S.postsList||[])].sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('postCount').textContent=`(${P.length}편)`;
+  document.getElementById('tblPosts').innerHTML='<tr><th>작성일</th><th>구분</th><th>제목</th><th class="num">누적 조회수</th></tr>'+
+    P.map(p=>`<tr><td class="text-nowrap">${p.date}</td><td class="text-nowrap">${p.date>=AI_START?'<span class="tag real">AI</span>':'손'}</td><td>${esc(p.title)}</td><td class="num">${f0(num(p.views))}</td></tr>`).join('');
+  const log=document.getElementById('batchLog'); if(document.activeElement!==log) log.textContent=S.batch10Log||'';
+  log.oninput=()=>{ S.batch10Log=log.textContent; save(); };
+}
+function addWeek(){ const W=S.weeklyTrends; W.push({id:'wk-'+Date.now(),period:'',phase:'AI 자동화',posts:0,views:0,note:''}); save(); }
+window.addEventListener('beforeunload',e=>{ if(dirty||saving){ e.preventDefault(); e.returnValue=''; } });
+load();
+</script>
+</body></html>
