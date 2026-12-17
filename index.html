@@ -96,10 +96,10 @@ let S=null, ver=0, timer=null, saving=false, dirty=false, chW=null, chM=null;
 
 // 비밀번호: 이 주소(daou-domarketing.github.io)의 모든 페이지가 같이 쓴다. 처음 한 번만 묻는다.
 async function api(body,retry){
-  let pw=localStorage.getItem('do_pw');
-  if(!pw){pw=prompt('DO마케팅 페이지 비밀번호');if(!pw)throw new Error('비밀번호가 필요합니다');localStorage.setItem('do_pw',pw)}
+  localStorage.removeItem('do_pw');let pw=sessionStorage.getItem('do_pw');
+  if(!pw){pw=prompt('DO마케팅 페이지 비밀번호');if(!pw)throw new Error('비밀번호가 필요합니다');sessionStorage.setItem('do_pw',pw)}
   const r=await fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pw})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
-  if(r.auth&&!retry){localStorage.removeItem('do_pw');alert(r.error);return api(body,true)}
+  if(r.auth&&!retry){sessionStorage.removeItem('do_pw');alert(r.error);return api(body,true)}
   if(r.auth)throw new Error(r.error);
   return r;
 }
