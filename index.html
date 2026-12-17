@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>다우오피스HR 블로그 AI 자동화 성과</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0/dist/css/tabler.min.css">
 <style>
@@ -94,7 +94,15 @@ const PREVIEW=/[?&]preview/.test(location.search);
 const AI_START='2026-10-19';
 let S=null, ver=0, timer=null, saving=false, dirty=false, chW=null, chM=null;
 
-function api(b){ return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()); }
+// 비밀번호: 이 주소(kangjungu-daouoffice.github.io)의 모든 페이지가 같이 쓴다. 처음 한 번만 묻는다.
+async function api(body,retry){
+  let pw=localStorage.getItem('do_pw');
+  if(!pw){pw=prompt('DO마케팅 페이지 비밀번호');if(!pw)throw new Error('비밀번호가 필요합니다');localStorage.setItem('do_pw',pw)}
+  const r=await fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,pw})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  if(r.auth&&!retry){localStorage.removeItem('do_pw');alert(r.error);return api(body,true)}
+  if(r.auth)throw new Error(r.error);
+  return r;
+}
 function status(m){ document.getElementById('saveStatus').textContent=m; }
 const num=v=>{ const n=parseFloat(String(v??'').replace(/,/g,'')); return isFinite(n)?n:0; };
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
