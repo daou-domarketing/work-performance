@@ -94,7 +94,7 @@ const PREVIEW=/[?&]preview/.test(location.search);
 const AI_START='2026-10-19';
 let S=null, ver=0, timer=null, saving=false, dirty=false, chW=null, chM=null;
 
-// 비밀번호: 이 주소(kangjungu-daouoffice.github.io)의 모든 페이지가 같이 쓴다. 처음 한 번만 묻는다.
+// 비밀번호: 이 주소(daou-domarketing.github.io)의 모든 페이지가 같이 쓴다. 처음 한 번만 묻는다.
 async function api(body,retry){
   let pw=localStorage.getItem('do_pw');
   if(!pw){pw=prompt('DO마케팅 페이지 비밀번호');if(!pw)throw new Error('비밀번호가 필요합니다');localStorage.setItem('do_pw',pw)}
